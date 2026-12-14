@@ -5,10 +5,17 @@ This repository is the ongoing documentation archive for the GridX project discu
 ## Documentation workflow
 
 - Record each GridX-related ChatGPT session in this repository.
+- Before giving GridX instructions or continuing implementation in a later chat, refer to this README and the latest dated session note. Respect the recorded decisions and exclusions.
 - After every future GridX chat/session, add a dated session note covering the discussion, decisions, implementation details, errors and fixes, pending work, and next steps.
 - Keep the notes useful for continuing work in a later chat.
 - Preserve existing notes; append new session notes rather than replacing previous history.
 - These notes are summaries of the conversations, not guaranteed verbatim transcripts. ChatGPT does not automatically sync conversations to GitHub in the background; updates must be made when working in a GridX chat and GitHub access is available.
+
+## Latest session note
+
+- [2026-12-14 — Field Survey Real Sync and Spatial Conflict Resolution](sessions/2026-12-14-field-survey-real-sync-and-spatial-conflicts.md)
+- Current confirmed scope: Part 6 (Connect Real Sync) and Part 7 (Spatial Conflict Resolution).
+- Explicit exclusions: no Draft Mode, no wiring `FieldSurveyHub` into `App.tsx`, and no Field Survey entry in `Sidebar.tsx`.
 
 ## Project context
 
@@ -35,4 +42,3 @@ GridX is a university group software project. The user has been working on the f
 ## Initial archive note — 2026-12-11
 
 The user designated this repository as the central place to preserve GridX ChatGPT discussion notes. Going forward, add a new dated note after each GridX-related session, including what was completed and what remains.
-
