@@ -13,9 +13,17 @@ This repository is the ongoing documentation archive for the GridX project discu
 
 ## Latest session note
 
+- [2026-12-18 — Backend Network Models and GIS Schemas](sessions/2026-12-18-backend-network-models-and-gis-schemas.md)
+- Current backend task: Backend Day 1 — Network Models and GET /gis/layers (Module M5).
+- The seven SQLAlchemy network models in `backend/app/models/network.py` passed Python compilation, SQLAlchemy table registration, and comparison against Migration 001. Keep the file unchanged unless a concrete issue is found.
+- Next task: create and review only `backend/app/schemas/gis.py` using Pydantic v2. Do not assume Antigravity has completed it until the user shares the file.
+- Do not push application code yet; the agreed plan is to finish and validate the GIS schemas first, then review and push the relevant code to `backend-wathsalya` when the user is ready.
+- Respect the task card's checkpoint order: do not start the GIS API route before Checkpoint 1 is merged into `backend-dev`.
+
+## Previous session note
+
 - [2026-12-14 — Field Survey Real Sync and Spatial Conflict Resolution](sessions/2026-12-14-field-survey-real-sync-and-spatial-conflicts.md)
-- Current confirmed scope: Part 6 (Connect Real Sync) and Part 7 (Spatial Conflict Resolution).
-- Explicit exclusions: no Draft Mode, no wiring `FieldSurveyHub` into `App.tsx`, and no Field Survey entry in `Sidebar.tsx`.
+- The 2026-12-14 note records the confirmed scope and exclusions for the earlier Field Survey frontend task. Preserve those decisions when returning to that task.
 
 ## Project context
 
@@ -35,9 +43,10 @@ GridX is a university group software project. The user has been working on the f
 
 ### Collaboration and Git notes
 
-- The user has worked on a personal feature branch and later reported pushing the work to the development branch and merging it.
-- Do not assume the current branch, latest commit, or current repository state without checking with the user or inspecting GitHub.
-- The user previously preferred not to merge changes from main/Gimhana until their work was ready. Confirm the current team workflow before suggesting merges.
+- The user is currently working on the backend task on `backend-wathsalya`; verify the actual branch and working tree before future Git operations.
+- Backend contributor work should go through `backend-dev`, not the frontend `dev` branch.
+- Do not assume the current branch, latest commit, or current repository state without checking.
+- Do not commit or push GridX application code unless the user asks.
 
 ## Initial archive note — 2026-12-11
 
