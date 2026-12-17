@@ -16,8 +16,9 @@ This repository is the ongoing documentation archive for the GridX project discu
 - [2026-12-18 — Backend Network Models and GIS Schemas](sessions/2026-12-18-backend-network-models-and-gis-schemas.md)
 - Current backend task: Backend Day 1 — Network Models and GET /gis/layers (Module M5).
 - The seven SQLAlchemy network models in `backend/app/models/network.py` passed Python compilation, SQLAlchemy table registration, and comparison against Migration 001. Keep the file unchanged unless a concrete issue is found.
-- Next task: create and review only `backend/app/schemas/gis.py` using Pydantic v2. Do not assume Antigravity has completed it until the user shares the file.
-- Do not push application code yet; the agreed plan is to finish and validate the GIS schemas first, then review and push the relevant code to `backend-wathsalya` when the user is ready.
+- `backend/app/schemas/gis.py` is complete and passed Python compilation plus nine behavioral validation checks covering supported asset types, geometry types/nullability, required fields, and required FeatureCollection metadata.
+- Both files were committed and pushed to `Night0wls/gridX` branch `backend-wathsalya` in commit `2f9feb4` (`feat(backend): add network models and GIS schemas`). No changes were pushed to `backend-dev` or `dev`.
+- Next task: read `docs/agent.md` and relevant API/task-card instructions before creating `backend/app/services/gis_service.py`.
 - Respect the task card's checkpoint order: do not start the GIS API route before Checkpoint 1 is merged into `backend-dev`.
 
 ## Previous session note
