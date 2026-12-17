@@ -108,3 +108,50 @@ The user has not yet confirmed that Antigravity completed `gis.py`. Wait for the
 - Keep Antigravity tasks narrowly scoped; do not let it modify unrelated files.
 - Verify actual command output before claiming success.
 - Preserve the team's backend branch workflow: personal backend work goes through `backend-dev`, not the frontend `dev` branch.
+
+
+## Follow-up update — 2026-12-18 (GIS schema validation and push)
+
+### 1. Completed and validated `backend/app/schemas/gis.py`
+
+The user shared the final Pydantic v2 schema implementation. It defines:
+- `GeoJSONPoint` and `GeoJSONLineString`
+- A discriminated `GeoJSONGeometry` union
+- `GeoJSONFeature` with required `geometry` and `properties`
+- `GISLayerMetadata`
+- `GeoJSONFeatureCollection` with required metadata
+
+The feature validator enforces the seven supported asset types:
+`SUBSTATION`, `FEEDER`, `POLE`, `CONDUCTOR`, `SWITCH`, `TRANSFORMER`, and `METER`.
+
+Geometry rules:
+- SUBSTATION, POLE, SWITCH, TRANSFORMER, METER require Point.
+- FEEDER and CONDUCTOR require LineString when geometry is present.
+- Only FEEDER may have null geometry.
+- Geometry and properties fields are required.
+- FeatureCollection metadata is required.
+
+Validation:
+- `python -m py_compile .\app\schemas\gis.py` completed without errors.
+- Nine behavioral validation checks passed: valid substation Point, valid feeder LineString, null feeder, rejection of null meter, rejection of pole LineString, rejection of unknown asset type, rejection of missing geometry, rejection of missing properties, and rejection of missing FeatureCollection metadata.
+
+### 2. Committed and pushed the two backend files
+
+The user explicitly asked to push the completed model and schema files.
+
+- Repository: `Night0wls/gridX`
+- Branch: `backend-wathsalya`
+- Commit: `2f9feb4`
+- Commit message: `feat(backend): add network models and GIS schemas`
+- Files included:
+  - `backend/app/models/network.py`
+  - `backend/app/schemas/gis.py`
+- Push succeeded: `backend-wathsalya` advanced from `b45a865` to `2f9feb4`.
+
+No changes were pushed to `backend-dev` or `dev`.
+
+### 3. Current state and next step
+
+The two files are now committed and pushed to the user's personal backend branch. Before creating `gis_service.py`, read and follow `docs/agent.md` and the relevant task/API documentation. Continue respecting the task card's checkpoint order and do not start the GIS API route until Checkpoint 1 is merged into `backend-dev`.
+
+Continue the established workflow: simple explanations, one PowerShell command at a time, inspect results before proceeding, and do not commit/push further work unless the user asks.
