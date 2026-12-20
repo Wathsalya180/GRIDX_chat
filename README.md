@@ -14,12 +14,12 @@ This repository is the ongoing documentation archive for the GridX project discu
 ## Latest session note
 
 - [2026-12-21 — Backend GIS Implementation and PostGIS Setup](sessions/2026-12-21-backend-gis-and-postgis-setup.md)
-- Backend Module M5 now has the GIS service, authenticated `GET /api/v1/gis/layers` route, model package exports, and GIS integration tests in the local `backend-wathsalya` working tree.
-- The latest `backend-dev` integration (commit `9032248`) was merged locally into `backend-wathsalya`; six commits are ahead of `origin/backend-wathsalya`. No M5 application changes have been committed or pushed yet.
-- The app-mode tests pass (10/10). The full suite previously reported 18 passed and 10 skipped; database integration tests remain skipped until the dedicated PostGIS test database is configured.
-- Docker Desktop with WSL 2 is installed and running. The PostGIS 16/3.4 image was pulled, but the database container could not bind host port 5432 because it is unavailable on this machine.
-- A local root `.env` contains `POSTGRES_BIND_PORT=5433` and is Git-ignored, but the shared Compose file does not yet consume that variable. The agreed solution is a local-only Compose override; do not modify shared Compose configuration just for this laptop.
-- Next: configure and validate a local-only port mapping from host 5433 to container 5432, start only the `db` service, run the migrations and GIS integration tests against the separate `gridx_test` database, then review and push M5 work to `backend-wathsalya` only after the user approves.
+- Backend Module M5 is implemented, reviewed, tested against the dedicated PostGIS test database, committed, and pushed to `Night0wls/gridX` branch `backend-wathsalya`.
+- Latest M5 commit: `8d6b5ef` — `feat(backend): implement database-backed GIS layers (M5)`. The push updated `origin/backend-wathsalya` from `2f9feb4` to `8d6b5ef`; no push or merge to `backend-dev`, `dev`, or `main` was made.
+- The GIS integration tests passed (5 passed); the full backend suite passed (28 passed, 3 non-failing warnings, 0 failures).
+- Local PostGIS runs in Docker container `gridx-postgis`, host port 5433 to container port 5432. Separate `gridx_db` and `gridx_test` databases are used. The existing Windows PostgreSQL 18 service on port 5432 was preserved.
+- The local-only `docker-compose.override.yml` is excluded through `.git/info/exclude`; local environment files remain ignored and were not committed.
+- The working tree was clean after the push. See the continuation section in the dated session note for implementation, test, review, and Git details.
 
 ## Previous session note
 
