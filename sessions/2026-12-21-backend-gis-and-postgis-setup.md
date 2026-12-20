@@ -330,3 +330,127 @@ Continue with the local-only Compose port override:
 4. Ensure the separate `gridx_test` database exists and PostGIS migrations can run safely.
 5. Run the GIS integration tests and the full backend test suite.
 6. Only after successful review, stage the five M5 files, commit, and push to `backend-wathsalya` with the user's approval.
+
+
+---
+
+## Session continuation — PostGIS validation, final review, commit, and push
+
+This section records the later continuation of the same 2026-12-21 GridX session. It supersedes earlier "pending" statements above where the setup or M5 publication status has since changed; the earlier sections remain as a chronological record of what was known at that point.
+
+### 1. Local PostGIS environment completed
+
+- Docker Desktop and the WSL2 engine were running successfully.
+- The local PostGIS container is named `gridx-postgis`, using `postgis/postgis:16-3.4-alpine`.
+- The Compose service is `db`; host port `5433` maps to container port `5432`.
+- The existing Windows PostgreSQL 18 service on port `5432` was preserved and not stopped or modified.
+- Container database user: `gridx_user`.
+- Local development database: `gridx_db`.
+- Separate test database: `gridx_test`.
+- PostGIS 3.4.3 was verified in `gridx_db`.
+- The local-only `docker-compose.override.yml` is excluded through `.git/info/exclude`; it is not part of the project commit.
+- The root `.env` and `backend/.env` remain untracked/ignored. The backend environment includes `MOCK_MODE=false`, local `DATABASE_URL` for `gridx_db`, and `TEST_DATABASE_URL` for `gridx_test`. The existing `SECRET_KEY` was preserved and not recorded here.
+- The test fixture validates that the test URL points to a separate database whose name ends in `_test`, and runs migrations against that test database.
+
+### 2. GIS and full backend tests passed against the configured test database
+
+Commands were run from the `backend` directory so the backend `.env` was loaded:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest .\tests\test_gis.py -v
+```
+
+Result: **5 passed, 1 warning**.
+
+The GIS tests verified:
+- All 16 seeded features across all seven network asset types.
+- The 11kV filter returns 15 features and excludes the single 400V_LV conductor.
+- Invalid bbox input returns HTTP 400 / `INVALID_BBOX`.
+- FIELD_SURVEYOR draft-layer access is denied with HTTP 403 / `RBAC_PERMISSION_DENIED`.
+- Transformer DT-0482 returns dynamic ADMD fields (3 connected customers, 22.0 kVA, 13.8% utilization, NORMAL status) without persisting those dynamic fields as Transformer columns.
+
+Full suite:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest .\tests -v
+```
+
+Result: **28 passed, 3 warnings, 0 failures**.
+
+Warnings were non-failing deprecations from Starlette/httpx TestClient usage and existing `datetime.utcnow()` calls in mock auth/sync code. They were not GIS test failures.
+
+### 3. Final code review and Git checks
+
+Reviewed:
+- `backend/app/api/v1/gis.py`
+- `backend/app/services/gis_service.py`
+- `backend/app/schemas/gis.py`
+- `backend/app/models/__init__.py`
+- `backend/tests/test_gis.py`
+- `backend/tests/test_app_modes.py`
+
+The schema review confirmed GeoJSON Point/LineString and FeatureCollection structures, asset-type/geometry validation, feeder-only nullable geometry, and supported voltage metadata values.
+
+The model package initializer exports all seven network models.
+
+The GIS tests cover the five task-card behaviours listed above. Additional potential coverage was noted for a valid bbox, invalid voltage, authorized draft access, and geometry details; these were not treated as blockers for this completed task.
+
+`git diff --check` completed with no output (no whitespace errors).
+
+Before staging, `git status --short` showed exactly the five expected M5 files:
+- Modified: `backend/app/api/v1/gis.py`
+- Modified: `backend/tests/test_app_modes.py`
+- New: `backend/app/models/__init__.py`
+- New: `backend/app/services/gis_service.py`
+- New: `backend/tests/test_gis.py`
+
+The staged summary was **5 files changed, 1,188 insertions(+), 3 deletions(-)**.
+
+### 4. Commit and push completed with explicit user approval
+
+Branch/upstream verification:
+
+- Local branch: `backend-wathsalya`
+- Upstream: `origin/backend-wathsalya`
+- The branch was six commits ahead before the M5 commit.
+- Although the shared commit `9032248` also appeared as `origin/backend-dev` in the log, `git status -sb` and `git branch -vv` confirmed the actual upstream was `origin/backend-wathsalya`.
+
+M5 commit:
+
+```text
+8d6b5ef feat(backend): implement database-backed GIS layers (M5)
+```
+
+Commit result: **5 files changed, 1,188 insertions(+), 3 deletions(-)**.
+
+The user explicitly approved the push. Command:
+
+```powershell
+git push origin backend-wathsalya
+```
+
+Push succeeded:
+
+```text
+2f9feb4..8d6b5ef  backend-wathsalya -> backend-wathsalya
+```
+
+The final local status was:
+
+```text
+## backend-wathsalya...origin/backend-wathsalya [ahead 7]
+```
+
+This means the working tree is clean and the branch is seven commits ahead of its remote-tracking branch after the push; the seven commits are now published on `origin/backend-wathsalya`. No push was made to `backend-dev`, `dev`, or `main`, and no merge/pull request was created in this session.
+
+### 5. Current M5 status and next steps
+
+**Completed and pushed:** database-backed GIS layer endpoint and service, seven asset types, bbox handling, conductor voltage filter, draft access restriction, dynamic ADMD loading integration, model exports, and GIS/app-mode integration tests.
+
+**Current GridX branch:** `backend-wathsalya`, latest commit `8d6b5ef`.
+
+**Suggested next work (not performed):**
+- If the team workflow requires it, open a pull request from `backend-wathsalya` to `backend-dev` for review; do not merge it without the user's/team's approval.
+- Keep the local-only Compose override and environment files out of Git.
+- Consider adding the non-blocking test cases listed above if the API contract or reviewer requests them.
+- Do not assume the task is merged into `backend-dev`; it is only pushed to the personal backend branch.
