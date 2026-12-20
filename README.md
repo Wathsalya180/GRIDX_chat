@@ -13,15 +13,22 @@ This repository is the ongoing documentation archive for the GridX project discu
 
 ## Latest session note
 
+- [2026-12-21 — Backend GIS Implementation and PostGIS Setup](sessions/2026-12-21-backend-gis-and-postgis-setup.md)
+- Backend Module M5 now has the GIS service, authenticated `GET /api/v1/gis/layers` route, model package exports, and GIS integration tests in the local `backend-wathsalya` working tree.
+- The latest `backend-dev` integration (commit `9032248`) was merged locally into `backend-wathsalya`; six commits are ahead of `origin/backend-wathsalya`. No M5 application changes have been committed or pushed yet.
+- The app-mode tests pass (10/10). The full suite previously reported 18 passed and 10 skipped; database integration tests remain skipped until the dedicated PostGIS test database is configured.
+- Docker Desktop with WSL 2 is installed and running. The PostGIS 16/3.4 image was pulled, but the database container could not bind host port 5432 because it is unavailable on this machine.
+- A local root `.env` contains `POSTGRES_BIND_PORT=5433` and is Git-ignored, but the shared Compose file does not yet consume that variable. The agreed solution is a local-only Compose override; do not modify shared Compose configuration just for this laptop.
+- Next: configure and validate a local-only port mapping from host 5433 to container 5432, start only the `db` service, run the migrations and GIS integration tests against the separate `gridx_test` database, then review and push M5 work to `backend-wathsalya` only after the user approves.
+
+## Previous session note
+
 - [2026-12-18 — Backend Network Models and GIS Schemas](sessions/2026-12-18-backend-network-models-and-gis-schemas.md)
-- Current backend task: Backend Day 1 — Network Models and GET /gis/layers (Module M5).
 - The seven SQLAlchemy network models in `backend/app/models/network.py` passed Python compilation, SQLAlchemy table registration, and comparison against Migration 001. Keep the file unchanged unless a concrete issue is found.
 - `backend/app/schemas/gis.py` is complete and passed Python compilation plus nine behavioral validation checks covering supported asset types, geometry types/nullability, required fields, and required FeatureCollection metadata.
 - Both files were committed and pushed to `Night0wls/gridX` branch `backend-wathsalya` in commit `2f9feb4` (`feat(backend): add network models and GIS schemas`). No changes were pushed to `backend-dev` or `dev`.
-- Next task: read `docs/agent.md` and relevant API/task-card instructions before creating `backend/app/services/gis_service.py`.
-- Respect the task card's checkpoint order: do not start the GIS API route before Checkpoint 1 is merged into `backend-dev`.
 
-## Previous session note
+## Earlier session note
 
 - [2026-12-14 — Field Survey Real Sync and Spatial Conflict Resolution](sessions/2026-12-14-field-survey-real-sync-and-spatial-conflicts.md)
 - The 2026-12-14 note records the confirmed scope and exclusions for the earlier Field Survey frontend task. Preserve those decisions when returning to that task.
@@ -40,7 +47,7 @@ GridX is a university group software project. The user has been working on the f
 - The user has worked with `GisCockpit.tsx`, `GisMap.tsx`, `mockData`, and the planning module's `mapLayerFloatingCard.tsx` / `planning.ts` integration.
 - The project uses a Vite development proxy for `/api` to `127.0.0.1:8000`.
 - The backend is FastAPI. During earlier testing, the backend health endpoint worked and the test suite reported 6 passing tests after switching the virtual environment to Python 3.12.10.
-- The team had previously agreed to use interim hardcoded JSON data rather than a database for the relevant backend stage.
+- The backend now uses PostgreSQL + PostGIS for database mode and GIS integration testing. The current backend task's tests must use the dedicated `gridx_test` database.
 
 ### Collaboration and Git notes
 
