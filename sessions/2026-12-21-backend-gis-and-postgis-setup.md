@@ -454,3 +454,40 @@ This means the working tree is clean and the branch is seven commits ahead of it
 - Keep the local-only Compose override and environment files out of Git.
 - Consider adding the non-blocking test cases listed above if the API contract or reviewer requests them.
 - Do not assume the task is merged into `backend-dev`; it is only pushed to the personal backend branch.
+
+
+---
+
+## Task-card archive update — 2026-12-21
+
+The user supplied two authoritative task-card sources for this M5 sprint. Both have been archived as standalone files in `task-cards/`:
+
+- [Backend Day 2 task card — 18 December 2026](../task-cards/2026-12-18-backend-day-2-task-card.md)
+- [Final Sprint Week task card — 21–26 December 2026](../task-cards/2026-12-21-final-sprint-week-task-card.md)
+
+### How to interpret the two cards
+
+- The 18 December Day 2 card gives the backend `/gis/layers` and `/gis/assets/{asset_id}` requirements, frontend PR #29 cleanup requirements, branch isolation, shared-file approval rules, and coding constraints.
+- The 21–26 December weekly card is the current sprint schedule. It includes Day 1 backend endpoints, Day 2 backend PR merge and frontend cleanup, Day 3 live GIS layer wiring, Day 4 asset inspector/search/draft toggle, Day 5 M1/M2 cross-module verification, and Day 6 final QA/demo walkthrough.
+- The weekly card's target deadline is Saturday 26 December 2026, before Sunday 27 December.
+- Preserve source discrepancies instead of silently resolving them: the earlier card lists shared SVG commit `0968690`, while the weekly card lists `09b8690`; the earlier backend card/test says `unbalance_pct`, while the weekly frontend inspector checklist says `phase_unbalance_pct`. Verify the actual repository commit and API contract before acting.
+- Shared paths including `services/http.ts`, `types/`, `services/api.ts`, docs, migrations, and Docker files require Kavindu's approval as specified by the relevant card.
+- Backend branches target `backend-dev`; frontend/mobile branches target `dev`. Never merge `dev` into a `backend-*` branch.
+
+### Progress at the point these cards were archived
+
+- M5 database-backed `GET /api/v1/gis/layers` implementation and its tests were previously completed, committed as `8d6b5ef`, and pushed to `backend-wathsalya` (see continuation above).
+- The existing `backend/app/services/gis_service.py` was re-inspected in this chat. It already contains bbox validation, draft resolution/role restriction for layer requests, PostGIS envelope filtering, seven asset layer fetchers, conductor voltage filtering, dynamic transformer ADMD layer fields, meter geometry omission, switch-to-pole geometry fallback, and FeatureCollection metadata.
+- `backend/app/schemas/gis.py` was inspected. It currently defines GeoJSON Point, LineString, Feature, FeatureCollection, and layer metadata schemas; no asset-detail response/telemetry/specification/warning schemas were present in the shown file.
+- `backend/app/models/network.py` was inspected. The Transformer model includes phase current readings, oil temperature, power factor, telemetry timestamp, manufacturer, year installed, rated kVA, status, geometry, and draft fields. A persisted `unbalance_pct` or `max_phase_unbalance_pct` field was not visible in the Transformer model excerpt; determine the agreed source/calculation from the API contract, rules, seed data, and existing services before implementing it.
+- The next implementation inspection requested from the user is `backend/app/api/v1/gis.py`, followed by checking the authoritative API §7.2 contract and existing telemetry/rule sources before building the asset detail endpoint.
+- Do not infer that `GET /gis/assets/{asset_id}`, frontend cleanup, frontend live wiring, or later sprint tasks are complete just because the layer endpoint is complete.
+- Frontend work remains subject to the task card's shared-file approval and the user's instruction not to modify frontend until ownership/approval is clear.
+
+### Required future-chat startup procedure
+
+1. Read this README.
+2. Read the archived [Backend Day 2 card](../task-cards/2026-12-18-backend-day-2-task-card.md) and [Final Sprint Week card](../task-cards/2026-12-21-final-sprint-week-task-card.md).
+3. Read this dated session note, especially the implementation status and next step.
+4. Verify the actual branch, working tree, remote refs, and PR states before Git operations.
+5. Continue one PowerShell command/action at a time, wait for the user's output, and do not commit, push, merge, or change shared files without the required approval.
