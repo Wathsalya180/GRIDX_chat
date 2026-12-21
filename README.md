@@ -59,3 +59,13 @@ GridX is a university group software project. The user has been working on the f
 ## Initial archive note — 2026-12-11
 
 The user designated this repository as the central place to preserve GridX ChatGPT discussion notes. Going forward, add a new dated note after each GridX-related session, including what was completed and what remains.
+
+
+## Task card archive — final sprint week (21–26 December 2026)
+
+The following two task cards are archived as standalone Markdown files so their requirements remain easy to find in future GridX chats:
+
+- [Backend Day 2 task card — 18 December 2026](task-cards/2026-12-18-backend-day-2-task-card.md)
+- [Final Sprint Week task card — 21–26 December 2026](task-cards/2026-12-21-final-sprint-week-task-card.md)
+
+The weekly card is the current schedule through Saturday 26 December. It extends the backend GIS endpoint work to include frontend PR #29 cleanup, live PostGIS layer wiring, asset inspector/search/draft toggle, M1/M2 cross-module verification, and final regression/demo QA. Read both task cards before continuing M5 work; use the actual GitHub state and dated session notes to determine completion rather than assuming a checklist item is done.
