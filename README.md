@@ -13,13 +13,23 @@ This repository is the ongoing documentation archive for the GridX project discu
 
 ## Latest session note
 
+- [2026-12-26 — GIS Frontend Day 4 Implementation and PR #79](sessions/2026-12-26-gis-frontend-day4-and-pr79.md)
+- Day 4 GIS frontend implementation has been completed in code and submitted as [PR #79](https://github.com/Night0wls/gridX/pull/79), from `Wathsalya` into `dev`. The PR is open and unmerged.
+- Commit: `cb34c9a` — `feat(gis): complete frontend live data and draft integration`.
+- The eight-file change covers explicit mock-mode gating/live GIS error handling, Asset Inspector loading and warnings, backend-driven transformer risk/utilization, draft network selection and RBAC-aware visibility, and stale draft-request protection.
+- Frontend verification: 213 tests passed, production build succeeded, and staged whitespace checks passed.
+- Manual browser verification with AREA_ENGINEER and FIELD_SURVEYOR is still pending. Day 5 cross-module verification and Day 6 final demo/regression QA are not yet confirmed.
+- See the dated note for the full file list, review details, PR state, pending acceptance checks, and next steps.
+
+## Previous session note
+
 - [2026-12-21 — Backend GIS Implementation and PostGIS Setup](sessions/2026-12-21-backend-gis-and-postgis-setup.md)
 - Backend Module M5 is implemented, reviewed, tested against the dedicated PostGIS test database, committed, and pushed to `Night0wls/gridX` branch `backend-wathsalya`.
-- Latest M5 commit: `8d6b5ef` — `feat(backend): implement database-backed GIS layers (M5)`. The push updated `origin/backend-wathsalya` from `2f9feb4` to `8d6b5ef`; no push or merge to `backend-dev`, `dev`, or `main` was made.
+- Latest M5 backend commit at that time: `8d6b5ef` — `feat(backend): implement database-backed GIS layers (M5)`. The push updated `origin/backend-wathsalya` from `2f9feb4` to `8d6b5ef`; no push or merge to `backend-dev`, `dev`, or `main` was made.
 - The GIS integration tests passed (5 passed); the full backend suite passed (28 passed, 3 non-failing warnings, 0 failures).
 - Local PostGIS runs in Docker container `gridx-postgis`, host port 5433 to container port 5432. Separate `gridx_db` and `gridx_test` databases are used. The existing Windows PostgreSQL 18 service on port 5432 was preserved.
 - The local-only `docker-compose.override.yml` is excluded through `.git/info/exclude`; local environment files remain ignored and were not committed.
-- The working tree was clean after the push. See the continuation section in the dated session note for implementation, test, review, and Git details.
+- See the continuation section in the dated session note for backend asset-detail endpoint work, tests, and Git details.
 
 ## Previous session note
 
@@ -51,15 +61,14 @@ GridX is a university group software project. The user has been working on the f
 
 ### Collaboration and Git notes
 
-- The user is currently working on the backend task on `backend-wathsalya`; verify the actual branch and working tree before future Git operations.
-- Backend contributor work should go through `backend-dev`, not the frontend `dev` branch.
+- The user's current frontend GIS work is on branch `Wathsalya`, targeting `dev` through PR #79. Verify the actual branch, PR state, and working tree before future Git operations.
+- Backend contributor work was done separately on `backend-wathsalya` and targets `backend-dev`, not frontend `dev`.
 - Do not assume the current branch, latest commit, or current repository state without checking.
-- Do not commit or push GridX application code unless the user asks.
+- Do not commit or push GridX application code unless the user asks. The user may explicitly authorize GitHub documentation updates to this archive.
 
 ## Initial archive note — 2026-12-11
 
 The user designated this repository as the central place to preserve GridX ChatGPT discussion notes. Going forward, add a new dated note after each GridX-related session, including what was completed and what remains.
-
 
 ## Task card archive — final sprint week (21–26 December 2026)
 
