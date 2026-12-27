@@ -13,18 +13,26 @@ This repository is the ongoing documentation archive for the GridX project discu
 
 ## Latest session note
 
+- [2026-12-27 — GIS Regression and Search Verification](sessions/2026-12-27-gis-regression-and-search-verification.md)
+- Backend GIS tests: 6 passed; full backend suite: 175 passed, 1 skipped, 0 failed.
+- Frontend: 217 tests passed; production build succeeded with a non-blocking large-chunk warning; lint reported 0 errors and 24 warnings.
+- Live GIS Cockpit displayed 16 Katubedda seed assets. DT-0482, P-103, ABS-03, and MTR-901 asset details were checked.
+- ABS-03 map visibility issue was fixed. Global search by ABS-03 code and UUID was confirmed.
+- Voltage-filter manual checks, draft-role browser verification, M1/M2 cross-module checks, and final Git/PR/Flutter checks remain pending. See the dated note for exact evidence and next steps.
+
+## Previous session note
+
 - [2026-12-26 — GIS Frontend Day 4 Implementation and PR #79](sessions/2026-12-26-gis-frontend-day4-and-pr79.md)
-- Day 4 GIS frontend implementation has been completed in code and submitted as [PR #79](https://github.com/Night0wls/gridX/pull/79), from `Wathsalya` into `dev`. The PR is open and unmerged.
+- Day 4 GIS frontend implementation was completed in code and submitted as [PR #79](https://github.com/Night0wls/gridX/pull/79), from `Wathsalya` into `dev`. The PR was recorded as open and unmerged at the time of that session.
 - Commit: `cb34c9a` — `feat(gis): complete frontend live data and draft integration`.
 - The eight-file change covers explicit mock-mode gating/live GIS error handling, Asset Inspector loading and warnings, backend-driven transformer risk/utilization, draft network selection and RBAC-aware visibility, and stale draft-request protection.
-- Frontend verification: 213 tests passed, production build succeeded, and staged whitespace checks passed.
-- Manual browser verification with AREA_ENGINEER and FIELD_SURVEYOR is still pending. Day 5 cross-module verification and Day 6 final demo/regression QA are not yet confirmed.
+- At that time, frontend verification reported 213 tests passed and the production build succeeded. The later 27 December regression run is recorded separately above.
 - See the dated note for the full file list, review details, PR state, pending acceptance checks, and next steps.
 
 ## Previous session note
 
 - [2026-12-21 — Backend GIS Implementation and PostGIS Setup](sessions/2026-12-21-backend-gis-and-postgis-setup.md)
-- Backend Module M5 is implemented, reviewed, tested against the dedicated PostGIS test database, committed, and pushed to `Night0wls/gridX` branch `backend-wathsalya`.
+- Backend Module M5 was implemented, reviewed, tested against the dedicated PostGIS test database, committed, and pushed to `Night0wls/gridX` branch `backend-wathsalya`.
 - Latest M5 backend commit at that time: `8d6b5ef` — `feat(backend): implement database-backed GIS layers (M5)`. The push updated `origin/backend-wathsalya` from `2f9feb4` to `8d6b5ef`; no push or merge to `backend-dev`, `dev`, or `main` was made.
 - The GIS integration tests passed (5 passed); the full backend suite passed (28 passed, 3 non-failing warnings, 0 failures).
 - Local PostGIS runs in Docker container `gridx-postgis`, host port 5433 to container port 5432. Separate `gridx_db` and `gridx_test` databases are used. The existing Windows PostgreSQL 18 service on port 5432 was preserved.
@@ -53,7 +61,6 @@ GridX is a university group software project. The user has been working on the f
 - The relevant GIS data context has included Katubedda / GSS-KATUBEDDA / feeder 11kV-F04.
 - The GIS cockpit has used mock data for substations, feeders, poles, conductors, transformers, switches, and meters.
 - The intended interface includes floating Spatial Layers and Asset Telemetry panels, with styling guided by the team's Figma design (Figure 6.6).
-- Layer visibility defaults previously included substations, feeders, poles, conductors, transformers, and switches enabled, with meters disabled.
 - The user has worked with `GisCockpit.tsx`, `GisMap.tsx`, `mockData`, and the planning module's `mapLayerFloatingCard.tsx` / `planning.ts` integration.
 - The project uses a Vite development proxy for `/api` to `127.0.0.1:8000`.
 - The backend is FastAPI. During earlier testing, the backend health endpoint worked and the test suite reported 6 passing tests after switching the virtual environment to Python 3.12.10.
@@ -61,7 +68,7 @@ GridX is a university group software project. The user has been working on the f
 
 ### Collaboration and Git notes
 
-- The user's current frontend GIS work is on branch `Wathsalya`, targeting `dev` through PR #79. Verify the actual branch, PR state, and working tree before future Git operations.
+- The user's frontend GIS work has been on branch `Wathsalya`, targeting `dev` through PR #79 and a later PR #85 for additional GIS layer-panel changes. Verify the actual branch, PR state, and working tree before future Git operations.
 - Backend contributor work was done separately on `backend-wathsalya` and targets `backend-dev`, not frontend `dev`.
 - Do not assume the current branch, latest commit, or current repository state without checking.
 - Do not commit or push GridX application code unless the user asks. The user may explicitly authorize GitHub documentation updates to this archive.
@@ -77,4 +84,4 @@ The following two task cards are archived as standalone Markdown files so their 
 - [Backend Day 2 task card — 18 December 2026](task-cards/2026-12-18-backend-day-2-task-card.md)
 - [Final Sprint Week task card — 21–26 December 2026](task-cards/2026-12-21-final-sprint-week-task-card.md)
 
-The weekly card is the current schedule through Saturday 26 December. It extends the backend GIS endpoint work to include frontend PR #29 cleanup, live PostGIS layer wiring, asset inspector/search/draft toggle, M1/M2 cross-module verification, and final regression/demo QA. Read both task cards before continuing M5 work; use the actual GitHub state and dated session notes to determine completion rather than assuming a checklist item is done.
+The weekly card is the schedule through Saturday 26 December. It extends the backend GIS endpoint work to include frontend PR #29 cleanup, live PostGIS layer wiring, asset inspector/search/draft toggle, M1/M2 cross-module verification, and final regression/demo QA. Read both task cards before continuing M5 work; use the actual GitHub state and dated session notes to determine completion rather than assuming a checklist item is done.
