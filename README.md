@@ -13,6 +13,14 @@ This repository is the ongoing documentation archive for the GridX project discu
 
 ## Latest session note
 
+- [2026-12-29 — Fresh Clone, Docker/PostGIS Setup, and GIS W1](sessions/2026-12-29-fresh-clone-docker-and-gis-w1.md)
+- Fresh clone of `Night0wls/gridX` was created after the team cleaned Git history; the user's `Wathsalya` branch is checked out.
+- Local Docker/PostGIS was restored without touching Windows PostgreSQL 18 on port 5432. Docker maps host port 5433 to container port 5432; demo Katubedda SQL was loaded and Swagger at `127.0.0.1:8000/docs` opened successfully.
+- W1 GIS layer-panel height was changed from `100vh - 238px` to `100vh - 278px`. Loading/error title states were inspected but the final rendering edit and fresh-clone test run remain pending.
+- The local Docker Compose port mapping and environment files must remain uncommitted. See the dated note for exact setup and next steps.
+
+## Previous session note
+
 - [2026-12-27 — GIS Regression and Search Verification](sessions/2026-12-27-gis-regression-and-search-verification.md)
 - Backend GIS tests: 6 passed; full backend suite: 175 passed, 1 skipped, 0 failed.
 - Frontend: 217 tests passed; production build succeeded with a non-blocking large-chunk warning; lint reported 0 errors and 24 warnings.
@@ -79,7 +87,7 @@ The user designated this repository as the central place to preserve GridX ChatG
 
 ## Task card archive — final sprint week (21–26 December 2026)
 
-The following two task cards are archived as standalone Markdown files so their requirements remain easy to find in future GridX chats:
+The following two task cards are archived as standalone Markdown files so their requirements remain easy to find in future chats:
 
 - [Backend Day 2 task card — 18 December 2026](task-cards/2026-12-18-backend-day-2-task-card.md)
 - [Final Sprint Week task card — 21–26 December 2026](task-cards/2026-12-21-final-sprint-week-task-card.md)
