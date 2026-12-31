@@ -103,3 +103,13 @@ The weekly card is the schedule through Saturday 26 December. It extends the bac
 
 ### Planning Mode
 ![Planning Mode](Screenshot%202026-12-31%20094749.png)
+## Screenshots
+
+###maintenance report
+![maintenance report](<img width="1906" height="982" alt="Screenshot 2026-12-31 094812" src="https://github.com/user-attachments/assets/e35be6a7-c23d-40d2-845e-63860b870750" />
+)
+
+### Field Survey & Sync
+![Field Survey & Sync](<img width="1917" height="972" alt="Screenshot 2026-12-31 094804" src="https://github.com/user-attachments/assets/b92d8dee-b788-47d6-b0e2-79d85b5cde50" />
+)
+
