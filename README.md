@@ -1,4 +1,4 @@
-# GridX Chat Documentation
+<img width="1917" height="976" alt="Screenshot 2026-12-31 101758" src="https://github.com/user-attachments/assets/23a084cf-481e-4ec0-8775-573315c02e19" /><img width="1917" height="976" alt="Screenshot 2026-12-31 101758" src="https://github.com/user-attachments/assets/b768f7e2-6818-4c7d-8505-c5c62424c9a5" /># GridX Chat Documentation
 
 This repository is the ongoing documentation archive for the GridX project discussions with ChatGPT.
 
@@ -110,4 +110,8 @@ The weekly card is the schedule through Saturday 26 December. It extends the bac
 
 ### Field Survey & Sync
 ![Field Survey & Sync](Screenshot%202026-12-31%20094804.png)
+###logged in gimhana survayer
+![Field Survey & Sync](Screenshot%202026-12-31%20101758.png)
+
+
 
