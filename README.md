@@ -93,3 +93,13 @@ The following two task cards are archived as standalone Markdown files so their 
 - [Final Sprint Week task card — 21–26 December 2026](task-cards/2026-12-21-final-sprint-week-task-card.md)
 
 The weekly card is the schedule through Saturday 26 December. It extends the backend GIS endpoint work to include frontend PR #29 cleanup, live PostGIS layer wiring, asset inspector/search/draft toggle, M1/M2 cross-module verification, and final regression/demo QA. Read both task cards before continuing M5 work; use the actual GitHub state and dated session notes to determine completion rather than assuming a checklist item is done.
+## Screenshots
+
+### Live GIS Dashboard
+![Live GIS Dashboard](Screenshot%202026-12-31%20094731.png)
+
+### Impact Analysis
+![Impact Analysis](Screenshot%202026-12-31%20094739.png)
+
+### Planning Mode
+![Planning Mode](Screenshot%202026-12-31%20094749.png)
